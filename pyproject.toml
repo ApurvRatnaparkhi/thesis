@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "battery-dynamics"
+version = "0.1.0"
+description = "Battery dynamics thesis research"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = ["pybamm==25.10.2", "numpy>=1.24", "matplotlib>=3.7"] 
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.5"] #ruff = linter= compile kinda thingy
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"
+markers = ["integration: solves real PyBaMM models"]
+
+[tool.ruff]
+src = ["src"]
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]

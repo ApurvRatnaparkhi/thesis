@@ -1,0 +1,14 @@
+model = "SPM"
+parameter_set = "Chen2020"
+thermal = "isothermal"
+initial_soc = 0.5
+initial_temperature_k = 298.15
+ambient_temperature_k = 298.15
+sample_s = 1.0
+# Linear knots [seconds, amperes]. The last time sets the duration.
+profile = [[0, 0.2], [30, 0.2], [31, 0], [120, 0]]
+outputs = []
+
+[solver]
+rtol = 1e-6
+atol = 1e-8

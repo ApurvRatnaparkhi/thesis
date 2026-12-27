@@ -1,0 +1,27 @@
+seed = 20261223
+sample_s = 1.0
+load_s = 180
+rest_s = 120
+ramp_s = 1
+variable_rates = [0.5, 1.0, 0.0, -0.2, 0.5, -0.1]
+
+[solver]
+rtol = 1e-6
+atol = 1e-8
+
+# Expected PyBaMM capacity, checked against the installed release before solving.
+[capacity_ah]
+Chen2020 = 5.0
+Ecker2015 = 0.15625
+
+# Columns: case, cell, models, initial SOC, temperature K, thermal, signed C-rate.
+[matrix]
+chen = ["Chen2020", ["SPM","SPMe","DFN"], 0.5, 298.15, "isothermal", 1.0]
+ecker = ["Ecker2015", ["SPM","SPMe","DFN"], 0.5, 298.15, "isothermal", 1.0]
+variable = ["Chen2020", ["SPM","SPMe","DFN"], 0.5, 298.15, "isothermal", "shuffle"]
+half = ["Chen2020", ["SPMe"], 0.5, 298.15, "isothermal", 0.5]
+charge_low = ["Chen2020", ["SPMe"], 0.5, 298.15, "isothermal", -0.1]
+charge_high = ["Chen2020", ["SPMe"], 0.5, 298.15, "isothermal", -0.2]
+higher_soc = ["Chen2020", ["SPMe"], 0.75, 298.15, "isothermal", 1.0]
+cool = ["Ecker2015", ["SPMe"], 0.5, 293.15, "isothermal", 1.0]
+thermal = ["Chen2020", ["SPMe"], 0.5, 298.15, "lumped", 1.0]
